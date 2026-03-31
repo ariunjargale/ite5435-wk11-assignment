@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Form</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	margin: 40px;
+}
+
+label {
+	display: block;
+	margin-top: 10px;
+}
+
+input, select, button {
+	margin-top: 4px;
+}
+
+button {
+	margin-top: 12px;
+}
+
+.message {
+	margin-top: 12px;
+}
+
+table {
+	margin-top: 16px;
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 6px 10px;
+}
+</style>
+</head>
+<body>
+	<h1>Customer</h1>
+	<p>Create a customer and connect it to an existing WebUser.</p>
+	<p>
+		<a th:href="@{/webusers}">Go to Web Users</a>
+	</p>
+
+	<form th:action="@{/customers}" th:object="${customer}" method="post">
+		<label for="id">Customer ID</label> <input id="id" type="text"
+			th:field="*{id}" required> <label for="address">Address</label>
+		<input id="address" type="text" th:field="*{address}"> <label
+			for="phone">Phone</label> <input id="phone" type="text"
+			th:field="*{phone}"> <label for="email">Email</label> <input
+			id="email" type="email" th:field="*{email}"> <label
+			for="webUser">Web User</label> <select id="webUser"
+			name="webUserLoginId" required>
+			<option value="">Select a web user</option>
+			<option th:each="user : ${webUsers}" th:value="${user.loginId}"
+				th:text="${user.loginId}"></option>
+		</select>
+
+		<button type="submit">Save Customer</button>
+	</form>
+
+	<div class="message" th:if="${successMessage}"
+		th:text="${successMessage}"></div>
+
+	<h2>Saved Customers</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>Customer ID</th>
+				<th>Address</th>
+				<th>Phone</th>
+				<th>Email</th>
+				<th>Web User</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="customer : ${customers}">
+				<td th:text="${customer.id}"></td>
+				<td th:text="${customer.address}"></td>
+				<td th:text="${customer.phone}"></td>
+				<td th:text="${customer.email}"></td>
+				<td
+					th:text="${customer.webUser != null ? customer.webUser.loginId : ''}"></td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(customers)}">
+				<td colspan="5">No customers saved yet.</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

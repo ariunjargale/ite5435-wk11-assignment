@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web User Form</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	margin: 40px;
+}
+
+label {
+	display: block;
+	margin-top: 10px;
+}
+
+input, select, button {
+	margin-top: 4px;
+}
+
+button {
+	margin-top: 12px;
+}
+
+.message {
+	margin-top: 12px;
+}
+
+table {
+	margin-top: 16px;
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 6px 10px;
+}
+</style>
+</head>
+<body>
+    <div>
+        <h1>Web User</h1>
+        <p>Enter login information and save it to MySQL.</p>
+        <p><a th:href="@{/customers}">Go to Customers</a></p>
+
+        <form th:action="@{/webusers}" th:object="${webUser}" method="post">
+			<label for="loginId">Login ID</label> <input id="loginId" type="text"
+				th:field="*{loginId}" required> <label for="password">Password</label>
+			<input id="password" type="password" th:field="*{password}" required>
+
+			<label for="state">State</label> <select id="state"
+				th:field="*{state}">
+				<option th:each="state : ${states}" th:value="${state}"
+					th:text="${state}"></option>
+			</select>
+
+			<button type="submit">Save Web User</button>
+		</form>
+
+		<div class="message" th:if="${successMessage}"
+			th:text="${successMessage}"></div>
+	</div>
+
+	<h2>Saved Users</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>Login ID</th>
+				<th>Password</th>
+				<th>State</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="user : ${webUsers}">
+				<td th:text="${user.loginId}"></td>
+				<td th:text="${user.password}"></td>
+				<td th:text="${user.state}"></td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(webUsers)}">
+				<td colspan="3">No users saved yet.</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

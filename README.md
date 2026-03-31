@@ -40,5 +40,5 @@ with Eureka service discovery, JPA, Thymeleaf, and MySQL.
 - 5% due for 1st attempt (in-class demo)
 
 ## Authors
-- ariunjargale
+- Ariunjargale Erdenebaatar
 - Scarlett Jet
